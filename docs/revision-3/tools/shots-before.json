@@ -1,0 +1,26 @@
+[
+ {
+  "url": "about.html",
+  "out": "shots/b-box-numbers.png",
+  "clipSel": ".numbers-panel",
+  "pad": 26
+ },
+ {
+  "url": "about.html",
+  "out": "shots/b-box-goals.png",
+  "clipSel": ".goals-band",
+  "pad": 26
+ },
+ {
+  "url": "education.html",
+  "out": "shots/b-box-conf.png",
+  "clipSel": ".conf-next",
+  "pad": 26
+ },
+ {
+  "url": "index.html",
+  "out": "shots/b-box-footer.png",
+  "clipSel": ".site-footer",
+  "pad": 0
+ }
+]

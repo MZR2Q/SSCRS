@@ -28,18 +28,25 @@ lightbox: yes
           <div class="hero-slider reveal" id="events" data-hero-slider
                aria-roledescription="carousel" aria-label="Latest news"
                data-i18n-aria="a11y.slider">
-            <p class="hs-label" data-i18n="hs.label">Latest news</p>
-            <div class="hs-slides" data-hs-slides></div>
-            <button class="hs-arrow hs-prev" type="button" data-hs-prev
-                    aria-label="Previous" data-i18n-aria="a11y.evPrev"></button>
-            <button class="hs-arrow hs-next" type="button" data-hs-next
-                    aria-label="Next" data-i18n-aria="a11y.evNext"></button>
+            <div class="hs-bar">
+              <p class="hs-label" data-i18n="hs.label">Latest news</p>
+              <div class="hs-nav">
+                <span class="hs-count" data-hs-count aria-hidden="true"></span>
+                <button class="hs-arrow hs-prev" type="button" data-hs-prev
+                        aria-label="Previous" data-i18n-aria="a11y.evPrev"></button>
+                <button class="hs-arrow hs-next" type="button" data-hs-next
+                        aria-label="Next" data-i18n-aria="a11y.evNext"></button>
+              </div>
+            </div>
+            <div class="hs-viewport">
+              <div class="hs-slides" data-hs-slides></div>
+            </div>
             <div class="hs-dots" data-hs-dots role="tablist" aria-label="Slides"></div>
           </div>
         </div>
       </section>
 
-      <!-- FOUR SECTIONS — each with its own colour and icon; every second one outlined -->
+      <!-- FOUR SECTIONS — each with its own colour and icon -->
       <section class="quads" aria-label="Main sections">
         <div class="page-wrap quad-grid">
           <a class="quad quad-forum reveal" href="education.html#conferences">
@@ -48,7 +55,7 @@ lightbox: yes
             <span class="quad-desc" data-i18n="quad.forum.d">The Kingdom's premier colorectal surgery gathering — lectures, live surgery and workshops.</span>
             <span class="quad-cta" data-i18n="quad.forum.a">Forum details</span>
           </a>
-          <a class="quad quad-members quad-outline reveal" href="join.html">
+          <a class="quad quad-members reveal" href="join.html">
             <span class="quad-icon" aria-hidden="true"></span>
             <strong data-i18n="quad.mem.t">Join the Society</strong>
             <span class="quad-desc" data-i18n="quad.mem.d">Three categories under the Basic Bylaw: affiliate, regular and honorary.</span>
@@ -60,7 +67,7 @@ lightbox: yes
             <span class="quad-desc" data-i18n="quad.edu.d">Accredited CME, hands-on workshops and the advanced fellowship programme.</span>
             <span class="quad-cta" data-i18n="quad.edu.a">See activities</span>
           </a>
-          <a class="quad quad-cmt quad-outline reveal" href="committees.html">
+          <a class="quad quad-cmt reveal" href="committees.html">
             <span class="quad-icon" aria-hidden="true"></span>
             <strong data-i18n="quad.cmt.t">Committees &amp; Regulations</strong>
             <span class="quad-desc" data-i18n="quad.cmt.d">The committees that carry the society's work, and its bylaws, regulations and forms.</span>

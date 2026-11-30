@@ -29,31 +29,37 @@ def cols(items,avail=150.0,gap=5.0,maxw=None):
 
 # 1 — home, first screen
 p=jpg(S('f-home-top'),'home-top',2200)
-page(head('الصفحة الرئيسية — أول شاشة','الشكل النهائي','نفس الوضع الحالي بألوانه، مع الناف بار الجديد وبطاقة الهيرو الكحلية وقد صارت سلايدر أخبار.')+
+page(head('الصفحة الرئيسية — أول شاشة','الشكل النهائي','نفس الوضع الحالي، والفرق: الناف بار الجديد، وبطاقة الهيرو صارت شرائح أخبار.')+
      f'<div class="one" style="width:232mm">{fr(p)}</div>')
 
 # 2 — news slider
 fs=[jpg(S(n),n,1300) for n in ['f-slide-1','f-slide-move','f-slide-2']]
-caps=['الخبر الأول','أثناء الانتقال — الخبر ينزلق جانبًا','الخبر الثاني']
-page(head('<i>١</i>سلايدر الأخبار','بطاقة الهيرو','البطاقة الكحلية نفسها بشكلها الحالي، ومحتواها صار أخبارًا تنزلق جانبًا تلقائيًا كل ٥٫٥ ثانية: تصنيف الخبر، عنوانه، تاريخه، وزر «اقرأ المزيد». تتوقف عند مرور المؤشر، وفيها أسهم ونقاط للتنقل. التغيير الوحيد في الشكل وسم صغير «آخر الأخبار» أعلى البطاقة. الأخبار الخمسة مؤقتة وتُعدَّل من ملف واحد.')+
+caps=['الخبر الأول — الشريط يمتلئ خلال ٦ ثوانٍ','أثناء الانتقال — الخبر ينزلق جانبًا','الخبر الثاني']
+page(head('<i>١</i>شرائح الأخبار','بطاقة الهيرو','البطاقة صارت شرائح أخبار تتحرك تلقائيًا: صورة الخبر، تصنيفه، تاريخه، عنوانه، ورابط «اقرأ المزيد». تتوقف عند مرور المؤشر، وفيها أسهم وعدّاد وشريط تقدّم لكل خبر. الأخبار والصور الخمسة مؤقتة وتُعدَّل من ملف واحد.')+
      '<div class="cols" style="grid-template-columns:repeat(3,1fr);gap:5mm">'+''.join(f'<figure><figcaption>{c}</figcaption>{fr(f)}</figure>' for c,f in zip(caps,fs))+'</div>')
 
 # 3 — home, full page in order
-hs=cut('home','f-home-full',[(0,1816),(1816,3717),(3717,6301)],1440,1300)
+hs=cut('home','f-home-full',[(0,1796),(1796,3697),(3697,6281)],1440,1300)
 page(head('<i>٢</i>ترتيب الصفحة الرئيسية','الأرقام قبل العضويات','الصفحة كاملة من اليمين إلى اليسار: الهيرو والبوكسات الأربعة ثم «الجمعية في أرقام»، ثم فئات العضوية المسعّرة والأخبار، ثم المعرض والشركاء والتذييل.')+cols(hs[::-1] if False else hs,avail=152.0))
 
 # 4 — navbar
 rows=''
-for n,lab in [('f-nav-default','الوضع العادي'),('f-nav-hover','عند التحويم (Hover) — أسلوب المقترح ٢: خلفية نعناعية وخط أخضر أسفل الشريط'),('f-nav-open','القائمة المنسدلة — تخرج من نفس الخط الأخضر'),('f-nav-active','الصفحة الحالية (Active) — نفس أسلوب التحويم'),('f-nav-ar','بالعربية')]:
+for n,lab in [('f-nav-default','الوضع العادي'),('f-nav-hover','عند التحويم (Hover) — أسلوب المقترح ٢ بالأزرق: خلفية زرقاء فاتحة وخط كحلي أسفل الشريط'),('f-nav-open','القائمة المنسدلة — تخرج من نفس الخط الكحلي'),('f-nav-active','الصفحة الحالية (Active) — نفس أسلوب التحويم'),('f-nav-ar','بالعربية')]:
     p=jpg(S(n),n,2600); rows+=f'<div class="st"><span>{lab}</span>{fr(p)}</div>'
-page(head('<i>٣</i>الناف بار','المقترح ١ + هوفر المقترح ٢','شكل وحجم وخط المقترح ١ (Inter بحجم 16px وسماكة واضحة)، وحالتا التحويم والصفحة الحالية بأسلوب المقترح ٢. أُضيف رابط «Members»، وصار دخول الأعضاء أيقونة.')+
+page(head('<i>٣</i>الناف بار','المقترح ١ + هوفر المقترح ٢','شكل وحجم وخط المقترح ١ (Inter بحجم 16px وسماكة واضحة)، وحالتا التحويم والصفحة الحالية بأسلوب المقترح ٢ لكن بالأزرق بدل الأخضر. أُضيف رابط «Members»، وصار دخول الأعضاء أيقونة.')+
      f'<div class="strips" style="width:236mm">{rows}</div>')
 
-# 5 — two of the four tiles outlined
-qb,qa,qr=[jpg(S(n),n,2400) for n in ['f-box-quads-before','f-box-quads','f-box-quads-ar']]
-fig=lambda c,im: f'<figure style="margin-bottom:3mm"><figcaption>{c}</figcaption>{fr(im)}</figure>'
-page(head('<i>٤</i>البوكسات الأربعة: اثنان غير مملوءين','بوكسات الصفحة الرئيسية','الأول والثالث بقيا مملوءين بلونيهما الحاليين، والثاني والرابع صارا أبيضين بحدّ رفيع مع بقاء لون كلٍّ منهما في الأيقونة والرابط. باقي بوكسات الموقع الكحلية لم تُمَس.')+
-     '<div class="one" style="width:184mm">'+fig('قبل — الأربعة مملوءة',qb)+fig('بعد — مملوء وغير مملوء بالتناوب',qa)+fig('بعد — بالعربية',qr)+'</div>')
+# 5 — two of the four large panels outlined
+def box(pre,n,w=1500):
+    im=Image.open(S(pre+'-box-'+n))
+    if n=='footer': im=im.crop((0,0,im.width,round(im.width*0.2)))
+    return jpg(im,pre+'-box-'+n,w)
+names=[('numbers','الأرقام'),('goals','الأهداف'),('conf','إعلان الملتقى'),('footer','التذييل')]
+state={'numbers':'غير مملوء','goals':'مملوء','conf':'غير مملوء','footer':'مملوء'}
+def stack(pre,title,lab):
+    return f'<div><p class="colh">{title}</p>'+''.join(f'<figure style="margin-bottom:1.4mm"><figcaption>{lab(n,c)}</figcaption>{fr(box(pre,n))}</figure>' for n,c in names)+'</div>'
+page(head('<i>٤</i>المستطيلات الأربعة: اثنان غير مملوءين','الأرقام · الأهداف · الملتقى · التذييل','كانت الأربعة كلها كحلية مملوءة. الآن الأرقام وإعلان الملتقى أبيضان بحدّ أزرق رفيع وتفاصيل زرقاء، والأهداف والتذييل بقيا كحليين — فلا يتجاور مستطيلان مملوءان في أي صفحة. البوكسات الأربعة الملوّنة في الرئيسية بقيت كما هي.')+
+     '<div class="cols" style="grid-template-columns:repeat(2,86mm);gap:16mm">'+stack('b','قبل — الأربعة مملوءة',lambda n,c: c)+stack('f','بعد',lambda n,c: c+' — '+state[n])+'</div>')
 
 # 6 — Members → apply
 js=cut('join','f-join-full',[(0,1114),(1114,2397)],1440,1500)
@@ -85,6 +91,7 @@ h2 i{font-style:normal;display:inline-grid;place-items:center;width:8mm;height:8
 .one{margin:0 auto}
 .cols{display:grid;justify-content:center;align-items:start}
 figure{margin:0}figcaption{font-size:8.5pt;font-weight:600;color:var(--navy);margin-bottom:1.2mm}
+.colh{font-size:10pt;font-weight:600;color:var(--ink);margin-bottom:1.5mm;padding-bottom:1mm;border-bottom:1px solid var(--line)}
 .strips{margin:0 auto}.st{margin-bottom:2.2mm}.st span{display:block;font-size:8.5pt;font-weight:600;color:var(--navy);margin-bottom:.9mm}
 '''
 html=f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>SSCRS — الشكل النهائي</title>

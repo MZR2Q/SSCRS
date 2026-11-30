@@ -7,8 +7,8 @@
     <meta name="description" content="The Saudi Society of Colon &amp; Rectal Surgery (SSCRS) — established 2009 / 1430H — advancing colorectal surgical practice, education, and research across the Kingdom of Saudi Arabia." />
     <meta name="theme-color" content="#0C2549" />
 
-    <link rel="icon" type="image/png" href="favicon.png?v=29" />
-    <link rel="apple-touch-icon" href="sscrs-seal.png?v=29" />
+    <link rel="icon" type="image/png" href="favicon.png?v=30" />
+    <link rel="apple-touch-icon" href="sscrs-seal.png?v=30" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Saudi Society of Colon &amp; Rectal Surgery" />
@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=Inter:wght@400;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=29" />
+    <link rel="stylesheet" href="styles.css?v=30" />
 
     <script>
       // Applied before first paint so the chosen language never flashes.
@@ -68,7 +68,7 @@
              artwork again is a one-line change here.
              It is raster, not vector: the PDF contained a JPEG. -->
         <symbol id="sscrs-seal" viewBox="0 0 512 512">
-          <image href="sscrs-seal.png?v=29" x="0" y="0" width="512" height="512"
+          <image href="sscrs-seal.png?v=30" x="0" y="0" width="512" height="512"
                  preserveAspectRatio="xMidYMid meet" />
         </symbol>
       </defs>
@@ -184,18 +184,25 @@
           <div class="hero-slider reveal" id="events" data-hero-slider
                aria-roledescription="carousel" aria-label="Latest news"
                data-i18n-aria="a11y.slider">
-            <p class="hs-label" data-i18n="hs.label">Latest news</p>
-            <div class="hs-slides" data-hs-slides></div>
-            <button class="hs-arrow hs-prev" type="button" data-hs-prev
-                    aria-label="Previous" data-i18n-aria="a11y.evPrev"></button>
-            <button class="hs-arrow hs-next" type="button" data-hs-next
-                    aria-label="Next" data-i18n-aria="a11y.evNext"></button>
+            <div class="hs-bar">
+              <p class="hs-label" data-i18n="hs.label">Latest news</p>
+              <div class="hs-nav">
+                <span class="hs-count" data-hs-count aria-hidden="true"></span>
+                <button class="hs-arrow hs-prev" type="button" data-hs-prev
+                        aria-label="Previous" data-i18n-aria="a11y.evPrev"></button>
+                <button class="hs-arrow hs-next" type="button" data-hs-next
+                        aria-label="Next" data-i18n-aria="a11y.evNext"></button>
+              </div>
+            </div>
+            <div class="hs-viewport">
+              <div class="hs-slides" data-hs-slides></div>
+            </div>
             <div class="hs-dots" data-hs-dots role="tablist" aria-label="Slides"></div>
           </div>
         </div>
       </section>
 
-      <!-- FOUR SECTIONS — each with its own colour and icon; every second one outlined -->
+      <!-- FOUR SECTIONS — each with its own colour and icon -->
       <section class="quads" aria-label="Main sections">
         <div class="page-wrap quad-grid">
           <a class="quad quad-forum reveal" href="education.html#conferences">
@@ -204,7 +211,7 @@
             <span class="quad-desc" data-i18n="quad.forum.d">The Kingdom's premier colorectal surgery gathering — lectures, live surgery and workshops.</span>
             <span class="quad-cta" data-i18n="quad.forum.a">Forum details</span>
           </a>
-          <a class="quad quad-members quad-outline reveal" href="join.html">
+          <a class="quad quad-members reveal" href="join.html">
             <span class="quad-icon" aria-hidden="true"></span>
             <strong data-i18n="quad.mem.t">Join the Society</strong>
             <span class="quad-desc" data-i18n="quad.mem.d">Three categories under the Basic Bylaw: affiliate, regular and honorary.</span>
@@ -216,7 +223,7 @@
             <span class="quad-desc" data-i18n="quad.edu.d">Accredited CME, hands-on workshops and the advanced fellowship programme.</span>
             <span class="quad-cta" data-i18n="quad.edu.a">See activities</span>
           </a>
-          <a class="quad quad-cmt quad-outline reveal" href="committees.html">
+          <a class="quad quad-cmt reveal" href="committees.html">
             <span class="quad-icon" aria-hidden="true"></span>
             <strong data-i18n="quad.cmt.t">Committees &amp; Regulations</strong>
             <span class="quad-desc" data-i18n="quad.cmt.d">The committees that carry the society's work, and its bylaws, regulations and forms.</span>
@@ -232,7 +239,7 @@
      Included with {{&gt; numbers}}. -->
          <div class="numbers-panel reveal">
           <div class="section-head">
-            <p class="eyebrow eyebrow-dark" data-i18n="num.eyebrow">The Society in Numbers</p>
+            <p class="eyebrow" data-i18n="num.eyebrow">The Society in Numbers</p>
             <h2 data-i18n="num.h">Measured impact, proven trust</h2>
           </div>
           <div class="numbers-grid">
@@ -672,9 +679,9 @@
     </section>
 
 
-    <script src="translations.js?v=29"></script>
-    <script src="script.js?v=29"></script>
-    <script src="events.js?v=29"></script>
-    <script src="chatbot.js?v=29"></script>
+    <script src="translations.js?v=30"></script>
+    <script src="script.js?v=30"></script>
+    <script src="events.js?v=30"></script>
+    <script src="chatbot.js?v=30"></script>
   </body>
 </html>

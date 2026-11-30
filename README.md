@@ -30,11 +30,11 @@ Principles the stylesheet holds to:
   headings up to 2.85rem. **The header and its menus are the exception:** the board found
   the serif too small and unclear there, so they are set in Inter (IBM Plex Sans Arabic for
   Arabic) at 16px semibold.
-- **Navy panels, as before.** The numbers panel, goals band, honorary tier, forum
-  announcement, news slider and footer keep their deep navy. Two things differ: the chair
-  card is deep palm green (`--green-900`), and two of the four home tiles are outlined —
-  white with a hairline border, their own hue kept for the icon and link — so the row is not
-  four solid blocks.
+- **Filled and outlined large panels.** Of the four large panels — numbers, goals, forum
+  announcement, footer — the goals band and the footer keep their deep navy, while the
+  numbers panel and the forum announcement are white with a thin blue border and blue
+  details, so no page stacks two solid blocks. The chair card is deep palm green
+  (`--green-900`); the honorary tier stays navy.
 - **Extended palette.** Beyond the two seal colours there is now a scale of blues, a teal,
   greens, slates and true greys (`--blue-*`, `--teal-*`, `--green-*`, `--slate-*`,
   `--grey-*`). The four home boxes each take their own hue from it.
@@ -67,11 +67,11 @@ Arabic lives in `translations.js` and is applied on demand.
 
 | Section | Description |
 |---|---|
-| Header | One sticky row — seal lockup, 16px sans-serif nav whose links fill the bar on hover and on the current page, language switch, member-login icon, join CTA |
-| Hero | Identity statement — seal on a green disc, bilingual name, est. 2009 · 1430H — beside a navy news card whose items slide across on their own, fed from `events.js` |
-| At a glance | Four tiles, each in its own hue — the second and fourth outlined rather than filled |
+| Header | One sticky row — seal lockup, 16px sans-serif nav whose links take a pale blue fill and a navy bottom rule on hover and on the current page, language switch, member-login icon, join CTA |
+| Hero | Identity statement — seal on a green disc, bilingual name, est. 2009 · 1430H — beside a sliding news card (photo, category, date, headline) fed from `events.js` |
+| At a glance | Four filled tiles, each in its own hue |
 | About | Society history, seal plate, and four pillars |
-| The Society in Numbers | Statistics in a navy panel — on the home page (ahead of the membership categories) and on About |
+| The Society in Numbers | Statistics in an outlined panel — on the home page (ahead of the membership categories) and on About |
 | Vision / Mission / Goals | Three-column strategic direction |
 | Founding Members | Eight founder cards (placeholders) under About |
 | Board Members | Member cards with photo and biography |
