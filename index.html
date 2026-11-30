@@ -7,8 +7,8 @@
     <meta name="description" content="The Saudi Society of Colon &amp; Rectal Surgery (SSCRS) — established 2009 / 1430H — advancing colorectal surgical practice, education, and research across the Kingdom of Saudi Arabia." />
     <meta name="theme-color" content="#0C2549" />
 
-    <link rel="icon" type="image/png" href="favicon.png?v=28" />
-    <link rel="apple-touch-icon" href="sscrs-seal.png?v=28" />
+    <link rel="icon" type="image/png" href="favicon.png?v=29" />
+    <link rel="apple-touch-icon" href="sscrs-seal.png?v=29" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Saudi Society of Colon &amp; Rectal Surgery" />
@@ -19,8 +19,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=28" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=Inter:wght@400;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=29" />
 
     <script>
       // Applied before first paint so the chosen language never flashes.
@@ -68,14 +68,15 @@
              artwork again is a one-line change here.
              It is raster, not vector: the PDF contained a JPEG. -->
         <symbol id="sscrs-seal" viewBox="0 0 512 512">
-          <image href="sscrs-seal.png?v=28" x="0" y="0" width="512" height="512"
+          <image href="sscrs-seal.png?v=29" x="0" y="0" width="512" height="512"
                  preserveAspectRatio="xMidYMid meet" />
         </symbol>
       </defs>
     </svg>
 
 
-    <!-- HEADER — single sticky row -->
+    <!-- HEADER — single sticky row. Links are full-height blocks so the
+         hover/current state can fill the bar down to its bottom edge. -->
     <header class="site-header" data-header>
       <div class="page-wrap header-inner">
         <a class="lockup" href="index.html" aria-label="SSCRS" data-i18n-aria="a11y.home">
@@ -92,12 +93,19 @@
             <button class="nav-trigger" type="button" data-nav-trigger
                     aria-expanded="false" aria-haspopup="true" data-i18n="nav.about">About</button>
             <div class="nav-menu" data-nav-menu hidden>
-              <a href="about.html"    data-nav="about"    data-i18n="nav.aboutSociety">About the Society</a>
-              <a href="founders.html" data-nav="founders" data-i18n="nav.founders">Founding Members</a>
+              <a href="about.html" data-nav="about">
+                <span class="nav-mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                <span><span data-i18n="nav.aboutSociety">About the Society</span><small data-i18n="nav.aboutSociety.d">History, vision and mission</small></span>
+              </a>
+              <a href="founders.html" data-nav="founders">
+                <span class="nav-mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg></span>
+                <span><span data-i18n="nav.founders">Founding Members</span><small data-i18n="nav.founders.d">The surgeons who started the society</small></span>
+              </a>
             </div>
           </div>
           <a href="board.html"      data-nav="board"      data-i18n="nav.board">Board</a>
-          <a href="membership.html" data-nav="membership" data-i18n="nav.membership">Membership</a>
+          <a href="join.html"       data-nav="join"       data-i18n="nav.members">Members</a>
+          <a href="directory.html"  data-nav="directory"  data-i18n="nav.membership">Membership</a>
           <a href="committees.html" data-nav="committees" data-i18n="nav.committeesShort">Committees</a>
           <a href="education.html"  data-nav="education"  data-i18n="nav.educationShort">Education</a>
           <a href="index.html#news" data-nav="news"       data-i18n="nav.news">News</a>
@@ -107,9 +115,11 @@
           <button class="lang-switch" type="button" data-lang-toggle>
             <span data-lang-label>العربية</span>
           </button>
-          <a class="btn btn-login" href="#" aria-disabled="true" data-portal-pending title="Member portal link pending"
-             data-i18n="cta.login">Member Login</a>
-          <a class="btn btn-primary" href="membership.html" data-i18n="cta.join">Join the Society</a>
+          <a class="btn btn-login is-icon" href="#" aria-disabled="true" data-portal-pending title="Member portal link pending">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>
+            <span class="visually-hidden" data-i18n="cta.login">Member Login</span>
+          </a>
+          <a class="btn btn-primary" href="join.html" data-i18n="cta.join">Join the Society</a>
           <button class="menu-toggle" type="button" data-menu-toggle
                   aria-label="Open navigation" data-i18n-aria="a11y.openNav"
                   aria-expanded="false" aria-controls="mobile-nav">
@@ -132,7 +142,8 @@
         <a href="about.html"          data-nav="about"      data-nav-link data-i18n="nav.aboutSociety">About the Society</a>
         <a href="founders.html"       data-nav="founders"   data-nav-link data-i18n="nav.founders">Founding Members</a>
         <a href="board.html"          data-nav="board"      data-nav-link data-i18n="nav.board">Board</a>
-        <a href="membership.html"     data-nav="membership" data-nav-link data-i18n="nav.membership">Membership</a>
+        <a href="join.html"           data-nav="join"       data-nav-link data-i18n="nav.members">Members</a>
+        <a href="directory.html"      data-nav="directory"  data-nav-link data-i18n="nav.membership">Membership</a>
         <a href="committees.html"     data-nav="committees" data-nav-link data-i18n="nav.committees">Committees &amp; Regulations</a>
         <a href="education.html"      data-nav="education"  data-nav-link data-i18n="nav.education">Education &amp; Conferences</a>
         <a href="index.html#news"     data-nav="news"       data-nav-link data-i18n="nav.news">News</a>
@@ -140,7 +151,7 @@
         <a href="index.html#partners" data-nav="partners"   data-nav-link data-i18n="nav.partners">Partners</a>
 
         <a href="#" aria-disabled="true" data-portal-pending title="Member portal link pending" class="mobile-login-btn" data-nav-link data-i18n="cta.login">Member Login</a>
-        <a href="membership.html" class="mobile-join-btn" data-nav-link data-i18n="cta.join">Join the Society</a>
+        <a href="join.html" class="mobile-join-btn" data-nav-link data-i18n="cta.join">Join the Society</a>
         <button class="mobile-lang" type="button" data-lang-toggle>
           <span data-lang-label>العربية</span>
         </button>
@@ -149,9 +160,9 @@
 
 
     <main id="main">
-<!-- HERO — identity on one side, a rotating news/events slider on
-           the other. The slider is rendered from events.js. The long
-           mission text lives on about.html, not here. -->
+<!-- HERO — identity on one side, a sliding news panel on the other.
+           The panel is rendered from events.js. The long mission text
+           lives on about.html, not here. -->
       <section class="hero" id="top">
         <div class="page-wrap hero-grid">
           <div class="hero-id reveal">
@@ -165,25 +176,33 @@
             <p class="hero-est" data-i18n="brand.est">Established 2009 &middot; 1430H</p>
             <p class="hero-tag" data-i18n="hero.tag">The national home for colorectal surgical excellence.</p>
             <div class="hero-ctas">
-              <a class="btn btn-primary" href="membership.html" data-i18n="cta.become">Become a Member</a>
+              <a class="btn btn-primary" href="join.html" data-i18n="cta.become">Become a Member</a>
               <a class="btn btn-outline" href="about.html" data-i18n="cta.about">About the Society</a>
             </div>
           </div>
 
           <div class="hero-slider reveal" id="events" data-hero-slider
-               aria-roledescription="carousel" aria-label="Latest news and events"
+               aria-roledescription="carousel" aria-label="Latest news"
                data-i18n-aria="a11y.slider">
-            <div class="hs-slides" data-hs-slides aria-live="polite"></div>
-            <button class="hs-arrow hs-prev" type="button" data-hs-prev
-                    aria-label="Previous" data-i18n-aria="a11y.evPrev"></button>
-            <button class="hs-arrow hs-next" type="button" data-hs-next
-                    aria-label="Next" data-i18n-aria="a11y.evNext"></button>
+            <div class="hs-bar">
+              <p class="hs-label" data-i18n="hs.label">Latest news</p>
+              <div class="hs-nav">
+                <span class="hs-count" data-hs-count aria-hidden="true"></span>
+                <button class="hs-arrow hs-prev" type="button" data-hs-prev
+                        aria-label="Previous" data-i18n-aria="a11y.evPrev"></button>
+                <button class="hs-arrow hs-next" type="button" data-hs-next
+                        aria-label="Next" data-i18n-aria="a11y.evNext"></button>
+              </div>
+            </div>
+            <div class="hs-viewport">
+              <div class="hs-slides" data-hs-slides></div>
+            </div>
             <div class="hs-dots" data-hs-dots role="tablist" aria-label="Slides"></div>
           </div>
         </div>
       </section>
 
-      <!-- FOUR SECTIONS — each with its own colour and icon -->
+      <!-- FOUR SECTIONS — two filled tiles alternating with two outlined ones -->
       <section class="quads" aria-label="Main sections">
         <div class="page-wrap quad-grid">
           <a class="quad quad-forum reveal" href="education.html#conferences">
@@ -192,9 +211,9 @@
             <span class="quad-desc" data-i18n="quad.forum.d">The Kingdom's premier colorectal surgery gathering — lectures, live surgery and workshops.</span>
             <span class="quad-cta" data-i18n="quad.forum.a">Forum details</span>
           </a>
-          <a class="quad quad-members reveal" href="membership.html">
+          <a class="quad quad-members quad-outline reveal" href="join.html">
             <span class="quad-icon" aria-hidden="true"></span>
-            <strong data-i18n="quad.mem.t">Membership</strong>
+            <strong data-i18n="quad.mem.t">Join the Society</strong>
             <span class="quad-desc" data-i18n="quad.mem.d">Three categories under the Basic Bylaw: affiliate, regular and honorary.</span>
             <span class="quad-cta" data-i18n="quad.mem.a">View categories</span>
           </a>
@@ -204,12 +223,110 @@
             <span class="quad-desc" data-i18n="quad.edu.d">Accredited CME, hands-on workshops and the advanced fellowship programme.</span>
             <span class="quad-cta" data-i18n="quad.edu.a">See activities</span>
           </a>
-          <a class="quad quad-cmt reveal" href="committees.html">
+          <a class="quad quad-cmt quad-outline reveal" href="committees.html">
             <span class="quad-icon" aria-hidden="true"></span>
             <strong data-i18n="quad.cmt.t">Committees &amp; Regulations</strong>
             <span class="quad-desc" data-i18n="quad.cmt.d">The committees that carry the society's work, and its bylaws, regulations and forms.</span>
             <span class="quad-cta" data-i18n="quad.cmt.a">Browse the documents</span>
           </a>
+        </div>
+      </section>
+
+      <!-- THE SOCIETY IN NUMBERS — ahead of the membership categories -->
+      <section class="numbers-section numbers-home" id="numbers">
+        <div class="page-wrap">
+<!-- The Society in Numbers — shared by index.html and about.html.
+     Included with {{&gt; numbers}}. -->
+         <div class="numbers-panel reveal">
+          <div class="section-head">
+            <p class="eyebrow" data-i18n="num.eyebrow">The Society in Numbers</p>
+            <h2 data-i18n="num.h">Measured impact, proven trust</h2>
+          </div>
+          <div class="numbers-grid">
+            <div class="num-card">
+              <div class="num-val" data-i18n="num.v1">2009</div>
+              <div class="num-label" data-i18n="num.l1">Year Established</div>
+            </div>
+            <div class="num-card">
+              <div class="num-val" data-i18n-html="num.v2">500<sup>+</sup></div>
+              <div class="num-label" data-i18n="num.l2">Active Members</div>
+            </div>
+            <div class="num-card">
+              <div class="num-val" data-i18n="num.v3">4</div>
+              <div class="num-label" data-i18n="num.l3">Activity Tracks</div>
+            </div>
+            <div class="num-card">
+              <div class="num-val" data-i18n="num.v4">8</div>
+              <div class="num-label" data-i18n="num.l4">Board Pathways</div>
+            </div>
+            <div class="num-card">
+              <div class="num-val" data-i18n="num.v5">1</div>
+              <div class="num-label" data-i18n="num.l5">Annual Forum</div>
+            </div>
+            <div class="num-card">
+              <div class="num-val" data-i18n-html="num.v6">15<sup>+</sup></div>
+              <div class="num-label" data-i18n="num.l6">Years of Service</div>
+            </div>
+          </div>
+         </div>
+        </div>
+      </section>
+
+      <!-- MEMBERSHIP CATEGORIES -->
+      <section class="section section-tint" id="membership">
+        <div class="page-wrap">
+          <div class="members-head reveal">
+            <div class="section-head">
+              <p class="eyebrow" data-i18n="mem.eyebrow">Join the Society</p>
+              <h2 data-i18n="mem.h">Membership categories</h2>
+              <p class="section-sub" data-i18n="mem.sub">Three categories, as set out in the society's Basic Bylaw.</p>
+            </div>
+            <a href="join.html#apply" class="view-all" data-i18n="home.mem.all">How to apply &rarr;</a>
+          </div>
+<!-- Membership categories — shared by index.html and join.html.
+     Included with {{&gt; tiers}}. -->
+          <div class="tier-grid reveal">
+            <article class="tier-card" data-tilt>
+              <div class="tier-top">
+                <p class="tier-for" data-i18n="tier.aff.for">For licensed practitioners and medical students</p>
+              </div>
+              <h3 data-i18n="tier.aff.h">Affiliate Membership</h3>
+              <p class="tier-lead" data-i18n="tier.aff.lead">Open to healthcare practitioners and students in medicine or a related field.</p>
+              <ul class="tier-list">
+                  <li data-i18n="tier.aff.p1">Classified and licensed by the SCFHS, or a medical student or intern</li>
+                  <li data-i18n="tier.aff.p2">Attend the society's scientific activities and use its member benefits</li>
+                  <li data-i18n="tier.aff.p3">Without General Assembly voting or board candidacy</li>
+              </ul>
+              <a href="join.html#apply" class="tier-btn" data-i18n="cta.apply">Apply Now</a>
+            </article>
+            <article class="tier-card" data-tilt>
+              <div class="tier-top">
+                <p class="tier-for" data-i18n="tier.reg.for">For classified colorectal surgeons</p>
+              </div>
+              <h3 data-i18n="tier.reg.h">Regular Membership</h3>
+              <p class="tier-lead" data-i18n="tier.reg.lead">The society's core category, carrying full rights in the General Assembly.</p>
+              <ul class="tier-list">
+                  <li data-i18n="tier.reg.p1">Classified in colorectal or colorectal oncologic surgery</li>
+                  <li data-i18n="tier.reg.p2">Attend and vote at the General Assembly</li>
+                  <li data-i18n="tier.reg.p3">Inspect the minutes and financial records of the society</li>
+              </ul>
+              <a href="join.html#apply" class="tier-btn" data-i18n="cta.apply">Apply Now</a>
+            </article>
+            <article class="tier-card is-honorary" data-tilt>
+              <div class="tier-top">
+                <p class="tier-for" data-i18n="tier.hon.for">By decision of the Board</p>
+                <span class="tier-badge" aria-hidden="true"></span>
+              </div>
+              <h3 data-i18n="tier.hon.h">Honorary Membership</h3>
+              <p class="tier-lead" data-i18n="tier.hon.lead">The society's highest distinction, conferred on those who have served it or the Kingdom.</p>
+              <ul class="tier-list">
+                  <li data-i18n="tier.hon.p1">Granted to figures of standing who have rendered distinguished service</li>
+                  <li data-i18n="tier.hon.p2">The right to take part in Board discussions</li>
+                  <li data-i18n="tier.hon.p3">Without a vote, and not counted toward the quorum</li>
+              </ul>
+              <p class="tier-btn is-static" data-i18n="tier.hon.cta">By nomination of the Board</p>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -482,10 +599,10 @@
           </div>
           <div class="footer-col">
             <h5 data-i18n="nav.membership">Membership</h5>
-            <a href="membership.html" data-i18n="footer.mem1">Affiliate Membership</a>
-            <a href="membership.html" data-i18n="footer.mem2">Regular Membership</a>
-            <a href="membership.html" data-i18n="footer.mem3">Honorary Membership</a>
-            <a href="membership.html#members" data-i18n="footer.members">Current Members</a>
+            <a href="join.html" data-i18n="footer.mem1">Affiliate Membership</a>
+            <a href="join.html" data-i18n="footer.mem2">Regular Membership</a>
+            <a href="join.html" data-i18n="footer.mem3">Honorary Membership</a>
+            <a href="directory.html" data-i18n="footer.members">Current Members</a>
           </div>
           <div class="footer-col">
             <h5 data-i18n="footer.connect">Connect</h5>
@@ -562,9 +679,9 @@
     </section>
 
 
-    <script src="translations.js?v=28"></script>
-    <script src="script.js?v=28"></script>
-    <script src="events.js?v=28"></script>
-    <script src="chatbot.js?v=28"></script>
+    <script src="translations.js?v=29"></script>
+    <script src="script.js?v=29"></script>
+    <script src="events.js?v=29"></script>
+    <script src="chatbot.js?v=29"></script>
   </body>
 </html>

@@ -1,0 +1,27 @@
+[
+ {"url":"index.html","out":"shots/f-home-top.png"},
+ {"url":"index.html","out":"shots/f-home-top-ar.png","lang":"ar"},
+
+ {"url":"index.html","out":"shots/f-nav-default.png","w":1360,"clipSel":".site-header","extraBottom":26},
+ {"url":"index.html","out":"shots/f-nav-hover.png","w":1360,"hover":".nav-shell > a[data-nav=committees]","cursorAt":".nav-shell > a[data-nav=committees]","cfy":0.62,"clipSel":".site-header","extraBottom":26},
+ {"url":"index.html","out":"shots/f-nav-open.png","w":1360,"prep":"document.querySelector('[data-nav-trigger]').click()","hover":".nav-menu a[data-nav=founders]","cursorAt":".nav-menu a[data-nav=founders]","cfx":0.8,"cfy":0.45,"clipSel":".site-header","extraBottom":196},
+ {"url":"board.html","out":"shots/f-nav-active.png","w":1360,"clipSel":".site-header","extraBottom":26},
+ {"url":"index.html","out":"shots/f-nav-ar.png","w":1360,"lang":"ar","clipSel":".site-header","extraBottom":26},
+
+ {"url":"index.html","out":"shots/f-slide-1.png","prep":"var f=document.querySelector('.hs-dot.is-active .hs-fill');f.style.cssText='animation:none;width:64%'","clipSel":".hero-slider","pad":18},
+ {"url":"index.html","out":"shots/f-slide-move.png","prep":"document.querySelector('[data-hs-slides]').style.setProperty('--i','0.42');var f=document.querySelector('.hs-dot.is-active .hs-fill');f.style.cssText='animation:none;width:100%'","clipSel":".hero-slider","pad":18},
+ {"url":"index.html","out":"shots/f-slide-2.png","prep":"window.SSCRS_SLIDER.show(1);var f=document.querySelector('.hs-dot.is-active .hs-fill');f.style.cssText='animation:none;width:22%'","clipSel":".hero-slider","pad":18},
+
+ {"url":"index.html","out":"shots/f-home-mid.png","dsf":1.5,"span":[".quads","#membership"],"pad":0},
+ {"url":"index.html","out":"shots/f-home-full.png","dsf":1.25,"full":true},
+ {"url":"join.html","out":"shots/f-join-full.png","dsf":1.5,"full":true},
+ {"url":"directory.html","out":"shots/f-dir-full.png","dsf":1.5,"full":true},
+ {"url":"directory.html","out":"shots/f-dir-ar.png","dsf":1.5,"lang":"ar","h":1000},
+
+ {"url":"about.html","out":"shots/f-box-numbers.png","clipSel":".numbers-panel","pad":26},
+ {"url":"about.html","out":"shots/f-box-goals.png","clipSel":".goals-band","pad":26},
+ {"url":"education.html","out":"shots/f-box-conf.png","clipSel":".conf-next","pad":26},
+ {"url":"index.html","out":"shots/f-box-footer.png","clipSel":".site-footer","pad":0},
+ {"url":"index.html","out":"shots/f-box-quads.png","clipSel":".quad-grid","pad":30},
+ {"url":"board.html","out":"shots/f-board-top.png"}
+]

@@ -144,7 +144,12 @@
       clearTimeout(fitTimer);
       fitTimer = setTimeout(fitNav, 120);
     });
+    // Web fonts change the label widths, and they can finish after
+    // fonts.ready has already resolved — so measure again whenever a
+    // batch lands and once more when everything has loaded.
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", fitNav);
+    window.addEventListener("load", fitNav);
     fitNav();
 
     /* --- Grouped navigation disclosures ----------------------
@@ -612,16 +617,16 @@
 
     /* --- Members directory: live text filter ----------------- */
     var memSearch = document.querySelector("[data-members-search]");
-    var memTable = document.querySelector("[data-members-table]");
-    if (memSearch && memTable) {
-      var memRows = Array.prototype.slice.call(memTable.tBodies[0].rows);
+    var memList = document.querySelector("[data-members-list]");
+    if (memSearch && memList) {
+      var memItems = Array.prototype.slice.call(memList.children);
       var memEmpty = document.querySelector(".members-empty");
       memSearch.addEventListener("input", function () {
         var q = memSearch.value.trim().toLowerCase();
         var shown = 0;
-        memRows.forEach(function (tr) {
-          var hit = !q || tr.textContent.toLowerCase().indexOf(q) !== -1;
-          tr.hidden = !hit;
+        memItems.forEach(function (li) {
+          var hit = !q || li.textContent.toLowerCase().indexOf(q) !== -1;
+          li.hidden = !hit;
           if (hit) shown++;
         });
         if (memEmpty) memEmpty.hidden = shown > 0;

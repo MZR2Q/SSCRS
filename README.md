@@ -24,10 +24,16 @@ Principles the stylesheet holds to:
   chip and tag is a pill. Depth comes from wide, very low-contrast shadows that deepen on
   hover, not from borders doing all the work.
 - **Sentence case, never uppercase.** Section labels are pill chips, navigation is sentence
-  case at 14.5px. There is no letter-spaced micro-type anywhere.
-- **Times New Roman throughout**, at the client's request, with Noto Naskh Arabic as its
+  case at 16px. There is no letter-spaced micro-type anywhere.
+- **Times New Roman for the page**, at the client's request, with Noto Naskh Arabic as its
   Arabic companion (Times' own Arabic glyphs exist only on Windows). Body 17px, section
-  headings up to 2.85rem.
+  headings up to 2.85rem. **The header and its menus are the exception:** the board found
+  the serif too small and unclear there, so they are set in Inter (IBM Plex Sans Arabic for
+  Arabic) at 16px semibold.
+- **Filled and outlined, alternating.** Deep palm green (`--green-900`) replaced the dark
+  navy on the panels that stay filled — chair card, goals band, honorary tier, footer and two
+  of the four home tiles. The numbers panel, the forum announcement, the news slider and the
+  other two tiles are white with a hairline border.
 - **Extended palette.** Beyond the two seal colours there is now a scale of blues, a teal,
   greens, slates and true greys (`--blue-*`, `--teal-*`, `--green-*`, `--slate-*`,
   `--grey-*`). The four home boxes each take their own hue from it.
@@ -60,15 +66,16 @@ Arabic lives in `translations.js` and is applied on demand.
 
 | Section | Description |
 |---|---|
-| Header | One sticky row — seal lockup, nav, language switch, join CTA |
-| Hero | Identity statement — seal, bilingual name, est. 2009 · 1430H |
-| At a glance | Four cards that lift over the hero edge |
+| Header | One sticky row — seal lockup, 16px sans-serif nav whose links fill the bar on hover and on the current page, language switch, member-login icon, join CTA |
+| Hero | Identity statement — seal on a green disc, bilingual name, est. 2009 · 1430H — beside a sliding news panel fed from `events.js` |
+| At a glance | Four tiles, filled green alternating with outlined white |
 | About | Society history, seal plate, and four pillars |
-| The Society in Numbers | Statistics in a contained dark panel |
+| The Society in Numbers | Statistics in an outlined panel — on the home page (ahead of the membership categories) and on About |
 | Vision / Mission / Goals | Three-column strategic direction |
 | Founding Members | Eight founder cards (placeholders) under About |
 | Board Members | Member cards with photo and biography |
-| Membership | Affiliate / Regular / Honorary 3D cards, then a searchable directory of current members (sample rows) |
+| Members (`join.html`) | Affiliate / Regular / Honorary 3D cards and the three steps to apply. The same cards also sit on the home page |
+| Membership (`directory.html`) | Current members as photo cards, searchable (sample entries) |
 | Committees & Regulations | Six committee cards from Chapter 5 of the Basic Bylaw, then a document library with an in-page PDF viewer |
 | Education & Conferences | Webinars and workshops, the next Annual Forum announcement and a brief on the last one (placeholders) |
 | News | Lead story plus a dated list |
@@ -82,10 +89,10 @@ Arabic lives in `translations.js` and is applied on demand.
 - **HTML5** — semantic markup, Open Graph tags, skip link
 - **CSS3** — custom properties, Grid, Flexbox, logical properties, four breakpoints (1240 / 1080 / 640)
 - **Vanilla JS** — language switching, sticky nav, mobile nav, IntersectionObserver reveals
-- **Fonts** — Times New Roman is a system font and needs no download. Noto Naskh Arabic is
-  loaded from Google Fonts for Arabic text; this is the only external request. Drop the
-  `<link>` in `partials/head.html` and Arabic falls back to the system's Times / Traditional
-  Arabic.
+- **Fonts** — Times New Roman is a system font and needs no download. Noto Naskh Arabic
+  (Arabic body text) and Inter + IBM Plex Sans Arabic (header) are loaded from Google Fonts in
+  one request; this is the only external request. Drop the `<link>` in `partials/head.html`
+  and each falls back to a system face.
 
 ## The Seal
 
@@ -134,12 +141,14 @@ Then open `http://localhost:8000`.
 ```
 .
 ├── build.py         # Assembles the site — run after editing partials/ or pages/
-├── partials/        # Shared blocks: header, footer, seal, assistant, head
+├── partials/        # Shared blocks: header, footer, seal, assistant, head — plus numbers and
+│                    # tiers, pulled into pages with {{> numbers}} / {{> tiers}}
 ├── pages/           # Per-page content with front matter
 ├── index.html       # GENERATED
 ├── about.html       # GENERATED
 ├── board.html       # GENERATED
-├── membership.html  # GENERATED
+├── join.html        # GENERATED — membership categories + how to apply (nav: Members)
+├── directory.html   # GENERATED — current members with photos (nav: Membership)
 ├── founders.html    # GENERATED
 ├── education.html   # GENERATED
 ├── committees.html  # GENERATED — committees + regulations library
@@ -165,7 +174,8 @@ The following still carry placeholder copy and need real content before launch:
 - Board roles for BM-02 to BM-05 (only the chair's is confirmed)
 - Remaining board members beyond the five supplied
 - Founding members: the eight names, specialties and institutions on `founders.html` are invented placeholders
-- Current members directory on `membership.html`: ten sample rows
+- Current members directory on `directory.html`: ten sample entries, two with photographs
+- Hero news slider (`events.js`): five placeholder items and placeholder images
 - Education & Conferences: all dates, speakers, venues and 2025 figures are placeholders
 - Partner logos: ASCRS, ACPGBI, ESCP and MOH are the PNGs their websites serve (fine at 1x, soft on
   Retina); ask each for vector artwork. SCFHS and KFSH&RC are already SVG. Confirm each partner is

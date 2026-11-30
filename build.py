@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 
 # Bump on every release. It is appended to the CSS/JS URLs so visitors
 # are not left on cached assets after a deploy.
-VERSION = 28
+VERSION = 29
 
 # Member portal. Leave empty until the real URL is known; the Login
 # button then renders inert and marked pending rather than pointing
@@ -37,6 +37,14 @@ def partial(name):
     return read(ROOT / "partials" / f"{name}.html")
 
 FRONT = re.compile(r"^<!--\s*(.*?)\s*-->\s*", re.S)
+
+INCLUDE = re.compile(r"[ \t]*\{\{>\s*([\w-]+)\s*\}\}")
+
+def include(text):
+    """Expand {{> name}} in a page body with partials/name.html, so a
+    block shown on more than one page (the numbers panel, the membership
+    tiers) has a single source."""
+    return INCLUDE.sub(lambda m: partial(m.group(1)).rstrip("\n"), text)
 
 def parse(text):
     meta = {}
@@ -71,6 +79,7 @@ def build():
         sys.exit("no pages/ found")
     for page in pages:
         meta, body = parse(read(page))
+        body = include(body)
         attrs = ""
         if meta.get("title_key"):
             attrs += f' data-title-key="{meta["title_key"]}"'

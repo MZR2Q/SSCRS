@@ -7,8 +7,8 @@
     <meta name="description" content="Webinars, workshops and conferences of the Saudi Society of Colon &amp; Rectal Surgery: upcoming activities, the next Annual Forum and a look back at the last one." />
     <meta name="theme-color" content="#0C2549" />
 
-    <link rel="icon" type="image/png" href="favicon.png?v=28" />
-    <link rel="apple-touch-icon" href="sscrs-seal.png?v=28" />
+    <link rel="icon" type="image/png" href="favicon.png?v=29" />
+    <link rel="apple-touch-icon" href="sscrs-seal.png?v=29" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Saudi Society of Colon &amp; Rectal Surgery" />
@@ -19,8 +19,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=28" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=Inter:wght@400;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=29" />
 
     <script>
       // Applied before first paint so the chosen language never flashes.
@@ -68,14 +68,15 @@
              artwork again is a one-line change here.
              It is raster, not vector: the PDF contained a JPEG. -->
         <symbol id="sscrs-seal" viewBox="0 0 512 512">
-          <image href="sscrs-seal.png?v=28" x="0" y="0" width="512" height="512"
+          <image href="sscrs-seal.png?v=29" x="0" y="0" width="512" height="512"
                  preserveAspectRatio="xMidYMid meet" />
         </symbol>
       </defs>
     </svg>
 
 
-    <!-- HEADER — single sticky row -->
+    <!-- HEADER — single sticky row. Links are full-height blocks so the
+         hover/current state can fill the bar down to its bottom edge. -->
     <header class="site-header" data-header>
       <div class="page-wrap header-inner">
         <a class="lockup" href="index.html" aria-label="SSCRS" data-i18n-aria="a11y.home">
@@ -92,12 +93,19 @@
             <button class="nav-trigger" type="button" data-nav-trigger
                     aria-expanded="false" aria-haspopup="true" data-i18n="nav.about">About</button>
             <div class="nav-menu" data-nav-menu hidden>
-              <a href="about.html"    data-nav="about"    data-i18n="nav.aboutSociety">About the Society</a>
-              <a href="founders.html" data-nav="founders" data-i18n="nav.founders">Founding Members</a>
+              <a href="about.html" data-nav="about">
+                <span class="nav-mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                <span><span data-i18n="nav.aboutSociety">About the Society</span><small data-i18n="nav.aboutSociety.d">History, vision and mission</small></span>
+              </a>
+              <a href="founders.html" data-nav="founders">
+                <span class="nav-mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg></span>
+                <span><span data-i18n="nav.founders">Founding Members</span><small data-i18n="nav.founders.d">The surgeons who started the society</small></span>
+              </a>
             </div>
           </div>
           <a href="board.html"      data-nav="board"      data-i18n="nav.board">Board</a>
-          <a href="membership.html" data-nav="membership" data-i18n="nav.membership">Membership</a>
+          <a href="join.html"       data-nav="join"       data-i18n="nav.members">Members</a>
+          <a href="directory.html"  data-nav="directory"  data-i18n="nav.membership">Membership</a>
           <a href="committees.html" data-nav="committees" data-i18n="nav.committeesShort">Committees</a>
           <a href="education.html"  data-nav="education"  data-i18n="nav.educationShort" aria-current="page">Education</a>
           <a href="index.html#news" data-nav="news"       data-i18n="nav.news">News</a>
@@ -107,9 +115,11 @@
           <button class="lang-switch" type="button" data-lang-toggle>
             <span data-lang-label>العربية</span>
           </button>
-          <a class="btn btn-login" href="#" aria-disabled="true" data-portal-pending title="Member portal link pending"
-             data-i18n="cta.login">Member Login</a>
-          <a class="btn btn-primary" href="membership.html" data-i18n="cta.join">Join the Society</a>
+          <a class="btn btn-login is-icon" href="#" aria-disabled="true" data-portal-pending title="Member portal link pending">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>
+            <span class="visually-hidden" data-i18n="cta.login">Member Login</span>
+          </a>
+          <a class="btn btn-primary" href="join.html" data-i18n="cta.join">Join the Society</a>
           <button class="menu-toggle" type="button" data-menu-toggle
                   aria-label="Open navigation" data-i18n-aria="a11y.openNav"
                   aria-expanded="false" aria-controls="mobile-nav">
@@ -132,7 +142,8 @@
         <a href="about.html"          data-nav="about"      data-nav-link data-i18n="nav.aboutSociety">About the Society</a>
         <a href="founders.html"       data-nav="founders"   data-nav-link data-i18n="nav.founders">Founding Members</a>
         <a href="board.html"          data-nav="board"      data-nav-link data-i18n="nav.board">Board</a>
-        <a href="membership.html"     data-nav="membership" data-nav-link data-i18n="nav.membership">Membership</a>
+        <a href="join.html"           data-nav="join"       data-nav-link data-i18n="nav.members">Members</a>
+        <a href="directory.html"      data-nav="directory"  data-nav-link data-i18n="nav.membership">Membership</a>
         <a href="committees.html"     data-nav="committees" data-nav-link data-i18n="nav.committees">Committees &amp; Regulations</a>
         <a href="education.html"      data-nav="education"  data-nav-link data-i18n="nav.education" aria-current="page">Education &amp; Conferences</a>
         <a href="index.html#news"     data-nav="news"       data-nav-link data-i18n="nav.news">News</a>
@@ -140,7 +151,7 @@
         <a href="index.html#partners" data-nav="partners"   data-nav-link data-i18n="nav.partners">Partners</a>
 
         <a href="#" aria-disabled="true" data-portal-pending title="Member portal link pending" class="mobile-login-btn" data-nav-link data-i18n="cta.login">Member Login</a>
-        <a href="membership.html" class="mobile-join-btn" data-nav-link data-i18n="cta.join">Join the Society</a>
+        <a href="join.html" class="mobile-join-btn" data-nav-link data-i18n="cta.join">Join the Society</a>
         <button class="mobile-lang" type="button" data-lang-toggle>
           <span data-lang-label>العربية</span>
         </button>
@@ -279,7 +290,7 @@
               </ul>
               <div class="conf-ctas">
                 <a class="btn btn-green" href="mailto:info@sscrs.org?subject=Forum%202026%20registration" data-i18n="conf.register">Register interest</a>
-                <a class="btn btn-ghost" href="mailto:info@sscrs.org?subject=Forum%202026%20abstract" data-i18n="conf.abstract">Submit an abstract</a>
+                <a class="btn btn-outline" href="mailto:info@sscrs.org?subject=Forum%202026%20abstract" data-i18n="conf.abstract">Submit an abstract</a>
               </div>
             </div>
             <aside class="conf-dates" aria-label="Key dates" data-i18n-aria="a11y.keyDates">
@@ -366,10 +377,10 @@
           </div>
           <div class="footer-col">
             <h5 data-i18n="nav.membership">Membership</h5>
-            <a href="membership.html" data-i18n="footer.mem1">Affiliate Membership</a>
-            <a href="membership.html" data-i18n="footer.mem2">Regular Membership</a>
-            <a href="membership.html" data-i18n="footer.mem3">Honorary Membership</a>
-            <a href="membership.html#members" data-i18n="footer.members">Current Members</a>
+            <a href="join.html" data-i18n="footer.mem1">Affiliate Membership</a>
+            <a href="join.html" data-i18n="footer.mem2">Regular Membership</a>
+            <a href="join.html" data-i18n="footer.mem3">Honorary Membership</a>
+            <a href="directory.html" data-i18n="footer.members">Current Members</a>
           </div>
           <div class="footer-col">
             <h5 data-i18n="footer.connect">Connect</h5>
@@ -429,9 +440,9 @@
     </section>
 
 
-    <script src="translations.js?v=28"></script>
-    <script src="script.js?v=28"></script>
-    <script src="events.js?v=28"></script>
-    <script src="chatbot.js?v=28"></script>
+    <script src="translations.js?v=29"></script>
+    <script src="script.js?v=29"></script>
+    <script src="events.js?v=29"></script>
+    <script src="chatbot.js?v=29"></script>
   </body>
 </html>

@@ -4,9 +4,9 @@ desc: The Saudi Society of Colon &amp; Rectal Surgery (SSCRS) — established 20
 active: home
 lightbox: yes
 -->
-      <!-- HERO — identity on one side, a rotating news/events slider on
-           the other. The slider is rendered from events.js. The long
-           mission text lives on about.html, not here. -->
+      <!-- HERO — identity on one side, a sliding news panel on the other.
+           The panel is rendered from events.js. The long mission text
+           lives on about.html, not here. -->
       <section class="hero" id="top">
         <div class="page-wrap hero-grid">
           <div class="hero-id reveal">
@@ -20,25 +20,33 @@ lightbox: yes
             <p class="hero-est" data-i18n="brand.est">Established 2009 &middot; 1430H</p>
             <p class="hero-tag" data-i18n="hero.tag">The national home for colorectal surgical excellence.</p>
             <div class="hero-ctas">
-              <a class="btn btn-primary" href="membership.html" data-i18n="cta.become">Become a Member</a>
+              <a class="btn btn-primary" href="join.html" data-i18n="cta.become">Become a Member</a>
               <a class="btn btn-outline" href="about.html" data-i18n="cta.about">About the Society</a>
             </div>
           </div>
 
           <div class="hero-slider reveal" id="events" data-hero-slider
-               aria-roledescription="carousel" aria-label="Latest news and events"
+               aria-roledescription="carousel" aria-label="Latest news"
                data-i18n-aria="a11y.slider">
-            <div class="hs-slides" data-hs-slides aria-live="polite"></div>
-            <button class="hs-arrow hs-prev" type="button" data-hs-prev
-                    aria-label="Previous" data-i18n-aria="a11y.evPrev"></button>
-            <button class="hs-arrow hs-next" type="button" data-hs-next
-                    aria-label="Next" data-i18n-aria="a11y.evNext"></button>
+            <div class="hs-bar">
+              <p class="hs-label" data-i18n="hs.label">Latest news</p>
+              <div class="hs-nav">
+                <span class="hs-count" data-hs-count aria-hidden="true"></span>
+                <button class="hs-arrow hs-prev" type="button" data-hs-prev
+                        aria-label="Previous" data-i18n-aria="a11y.evPrev"></button>
+                <button class="hs-arrow hs-next" type="button" data-hs-next
+                        aria-label="Next" data-i18n-aria="a11y.evNext"></button>
+              </div>
+            </div>
+            <div class="hs-viewport">
+              <div class="hs-slides" data-hs-slides></div>
+            </div>
             <div class="hs-dots" data-hs-dots role="tablist" aria-label="Slides"></div>
           </div>
         </div>
       </section>
 
-      <!-- FOUR SECTIONS — each with its own colour and icon -->
+      <!-- FOUR SECTIONS — two filled tiles alternating with two outlined ones -->
       <section class="quads" aria-label="Main sections">
         <div class="page-wrap quad-grid">
           <a class="quad quad-forum reveal" href="education.html#conferences">
@@ -47,9 +55,9 @@ lightbox: yes
             <span class="quad-desc" data-i18n="quad.forum.d">The Kingdom's premier colorectal surgery gathering — lectures, live surgery and workshops.</span>
             <span class="quad-cta" data-i18n="quad.forum.a">Forum details</span>
           </a>
-          <a class="quad quad-members reveal" href="membership.html">
+          <a class="quad quad-members quad-outline reveal" href="join.html">
             <span class="quad-icon" aria-hidden="true"></span>
-            <strong data-i18n="quad.mem.t">Membership</strong>
+            <strong data-i18n="quad.mem.t">Join the Society</strong>
             <span class="quad-desc" data-i18n="quad.mem.d">Three categories under the Basic Bylaw: affiliate, regular and honorary.</span>
             <span class="quad-cta" data-i18n="quad.mem.a">View categories</span>
           </a>
@@ -59,12 +67,34 @@ lightbox: yes
             <span class="quad-desc" data-i18n="quad.edu.d">Accredited CME, hands-on workshops and the advanced fellowship programme.</span>
             <span class="quad-cta" data-i18n="quad.edu.a">See activities</span>
           </a>
-          <a class="quad quad-cmt reveal" href="committees.html">
+          <a class="quad quad-cmt quad-outline reveal" href="committees.html">
             <span class="quad-icon" aria-hidden="true"></span>
             <strong data-i18n="quad.cmt.t">Committees &amp; Regulations</strong>
             <span class="quad-desc" data-i18n="quad.cmt.d">The committees that carry the society's work, and its bylaws, regulations and forms.</span>
             <span class="quad-cta" data-i18n="quad.cmt.a">Browse the documents</span>
           </a>
+        </div>
+      </section>
+
+      <!-- THE SOCIETY IN NUMBERS — ahead of the membership categories -->
+      <section class="numbers-section numbers-home" id="numbers">
+        <div class="page-wrap">
+{{> numbers}}
+        </div>
+      </section>
+
+      <!-- MEMBERSHIP CATEGORIES -->
+      <section class="section section-tint" id="membership">
+        <div class="page-wrap">
+          <div class="members-head reveal">
+            <div class="section-head">
+              <p class="eyebrow" data-i18n="mem.eyebrow">Join the Society</p>
+              <h2 data-i18n="mem.h">Membership categories</h2>
+              <p class="section-sub" data-i18n="mem.sub">Three categories, as set out in the society's Basic Bylaw.</p>
+            </div>
+            <a href="join.html#apply" class="view-all" data-i18n="home.mem.all">How to apply &rarr;</a>
+          </div>
+{{> tiers}}
         </div>
       </section>
 

@@ -1,4 +1,5 @@
-    <!-- HEADER — single sticky row -->
+    <!-- HEADER — single sticky row. Links are full-height blocks so the
+         hover/current state can fill the bar down to its bottom edge. -->
     <header class="site-header" data-header>
       <div class="page-wrap header-inner">
         <a class="lockup" href="index.html" aria-label="SSCRS" data-i18n-aria="a11y.home">
@@ -15,12 +16,19 @@
             <button class="nav-trigger" type="button" data-nav-trigger
                     aria-expanded="false" aria-haspopup="true" data-i18n="nav.about">About</button>
             <div class="nav-menu" data-nav-menu hidden>
-              <a href="about.html"    data-nav="about"    data-i18n="nav.aboutSociety">About the Society</a>
-              <a href="founders.html" data-nav="founders" data-i18n="nav.founders">Founding Members</a>
+              <a href="about.html" data-nav="about">
+                <span class="nav-mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                <span><span data-i18n="nav.aboutSociety">About the Society</span><small data-i18n="nav.aboutSociety.d">History, vision and mission</small></span>
+              </a>
+              <a href="founders.html" data-nav="founders">
+                <span class="nav-mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg></span>
+                <span><span data-i18n="nav.founders">Founding Members</span><small data-i18n="nav.founders.d">The surgeons who started the society</small></span>
+              </a>
             </div>
           </div>
           <a href="board.html"      data-nav="board"      data-i18n="nav.board">Board</a>
-          <a href="membership.html" data-nav="membership" data-i18n="nav.membership">Membership</a>
+          <a href="join.html"       data-nav="join"       data-i18n="nav.members">Members</a>
+          <a href="directory.html"  data-nav="directory"  data-i18n="nav.membership">Membership</a>
           <a href="committees.html" data-nav="committees" data-i18n="nav.committeesShort">Committees</a>
           <a href="education.html"  data-nav="education"  data-i18n="nav.educationShort">Education</a>
           <a href="index.html#news" data-nav="news"       data-i18n="nav.news">News</a>
@@ -30,9 +38,11 @@
           <button class="lang-switch" type="button" data-lang-toggle>
             <span data-lang-label>العربية</span>
           </button>
-          <a class="btn btn-login" href="{{MAAKOM_HREF}}"{{MAAKOM_ATTRS}}
-             data-i18n="cta.login">Member Login</a>
-          <a class="btn btn-primary" href="membership.html" data-i18n="cta.join">Join the Society</a>
+          <a class="btn btn-login is-icon" href="{{MAAKOM_HREF}}"{{MAAKOM_ATTRS}}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>
+            <span class="visually-hidden" data-i18n="cta.login">Member Login</span>
+          </a>
+          <a class="btn btn-primary" href="join.html" data-i18n="cta.join">Join the Society</a>
           <button class="menu-toggle" type="button" data-menu-toggle
                   aria-label="Open navigation" data-i18n-aria="a11y.openNav"
                   aria-expanded="false" aria-controls="mobile-nav">
