@@ -9,7 +9,7 @@ const BASE='*,*::before,*::after{transition-duration:0s!important;transition-del
     const p=await ctx.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
     await p.goto(B+j.url+(j.lang==='ar'?(j.url.includes('?')?'&':'?')+'lang=ar':''),{waitUntil:'networkidle'});
     await p.addStyleTag({content:BASE+(j.css||'')});
-    await p.evaluate(async()=>{await document.fonts.ready; const s=document.querySelector('[data-hero-slider]'); if(s) s.classList.add('is-paused');
+    await p.evaluate(async()=>{await document.fonts.ready; const s=document.querySelector('[data-hero-slider]'); if(s) s.dispatchEvent(new Event('mouseenter'));
       window.scrollTo(0,document.body.scrollHeight); await new Promise(r=>setTimeout(r,350)); window.scrollTo(0,0); await new Promise(r=>setTimeout(r,250));});
     if(j.prep) await p.evaluate(j.prep);
     if(j.scroll!==undefined){ const y=typeof j.scroll==='number'?j.scroll:await p.evaluate(s=>{const [sel,off]=s.split('|');const e=document.querySelector(sel);return Math.max(0,e.getBoundingClientRect().top+scrollY-(+off||0));},j.scroll); await p.evaluate(v=>window.scrollTo(0,v),y); }
